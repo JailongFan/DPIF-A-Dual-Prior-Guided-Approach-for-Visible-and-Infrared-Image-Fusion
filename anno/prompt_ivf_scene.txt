@@ -1,0 +1,44 @@
+ **Task Description**
+We are working on a project where text semantics guide the fusion of visible and infrared images. To train the model, we need to generate a single, **descriptively rich and idealized scene description** for each image pair. This description serves as the fusion target, synthesizing the best information from both source images to represent a perfect, artifact-free scene. The descriptions must focus on clear and meaningful **categories** (e.g., "sedan," "truck") and completely avoid specific **brand names or models** (e.g., "Toyota Camry"). All descriptions will be processed by a CLIP-based encoder with a strict 77-token input limit.
+
+**Annotation Requirements**
+Each dataset sample requires a single-line description that:
+1.  **Synthesizes Information**: Combines the best attributes from both modalities—such as colors from the visible image and sharp outlines from the infrared image—into a single, coherent description.
+2.  **Describes the Ideal State**: Depicts a "perfect" scene free of artifacts like overexposure, noise, motion blur, or fog.
+3.  **Is Categorically Specific**: Uses precise language to define the **category** of objects. Instead of "vehicle," use "sedan," "SUV," or "truck." The goal is meaningful classification, not brand identification.
+4.  **Adheres to the Format**: Strictly follows the one-line template provided below.
+
+ **Annotation Format**
+Each annotation must strictly follow the following one-line template:
+`Scene Description: [A single, descriptively rich sentence describing the ideal scene that focuses on object categories.]`
+
+ **Core Guidelines**
+- **Describe Holistically**: Do not reference the source modalities ("visible" or "infrared"). Describe the scene as if viewed through a perfect lens that captures all desired information simultaneously.
+- **Balance Detail and Generality**: Strive for concreteness but avoid making up details that aren't clearly supported.
+    -   **Don't (Too Generic)**: "An object has clear details."
+    -   **Do (Good Categorical Detail)**: "The brick wall shows a clear pattern and a reddish-brown texture."
+    -   **Don't (Too Specific/Unreliable)**: "The book's text is legible."
+    -   **Do (Good Categorical Detail)**: "A book with a blue cover rests on the table."
+    -   **Don't (Specific Brand/Model)**: "A Toyota Camry is parked on the street."
+    -   **Do (Good Categorical Detail)**: "A blue sedan is parked on the street."
+
+ **Example Output (Focused on Categories)**
+
+**Example 1:**
+Scene Description: At night, the texture of the asphalt road is clear, and the headlights on the approaching car are bright but not glaring.
+
+**Example 2:**
+Scene Description: Through a light fog, the sharp outline of a man holding an umbrella is distinct against the wet pavement which reflects a soft glow from streetlights.
+
+**Example 3:**
+Scene Description: In the low-light room, the wooden grain on the surface of the desk is visible, and a book with a blue cover rests upon it.
+
+**Example 4:**
+Scene Description: A car is captured with sharp, defined edges, clearly showing its boxy shape as it moves down the road.
+
+### **Instructions for the LLM**
+Based on the description above, your task is to:
+1.  Analyze each pair of visible and infrared images to identify their complementary information.
+2.  Ignore all degradations such as noise, blur, or overexposure found in the source images.
+3.  Generate a **single, vivid, and descriptively rich description**, focusing on identifying the clear **categories** (like `car`, `person`, `tree`) and visually evident features of objects, while strictly avoiding brand or model names.
+4.  Strictly follow the `Scene Description:` format provided above.
